@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/1219038512.svg)](https://doi.org/10.5281/zenodo.19709967)
+[![DOI](https://zenodo.org/badge/1219038836.svg)](https://doi.org/10.5281/zenodo.19709902)
 # EnzyWizard-Integrate
 
 EnzyWizard-Integrate is a command-line tool for integrating multiple EnzyWizard
