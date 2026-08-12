@@ -1303,7 +1303,7 @@ def build_ca_shape_statistics(coordinate_list: List[List[float]]) -> Dict[str, A
 
 
 def _is_valid_coordinate(value: Any) -> bool:
-    if not isinstance(value, list) or len(value) < 3:
+    if not isinstance(value, (list, tuple)) or len(value) < 3:
         return False
     for item in value[:3]:
         if not isinstance(item, (int, float)) or isinstance(item, bool):
