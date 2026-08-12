@@ -1231,8 +1231,9 @@ def build_protein_derived_statistics(
             net_charge_list.append(float(net_charge))
         if isinstance(residue_volume, (int, float)) and not isinstance(residue_volume, bool):
             residue_volume_list.append(float(residue_volume))
-        if _is_valid_coordinate(ca_coordinate):
-            ca_coordinate_list.append([float(ca_coordinate[0]), float(ca_coordinate[1]), float(ca_coordinate[2])])
+        clean_coordinate = _normalize_coordinate(ca_coordinate)
+        if clean_coordinate is not None:
+            ca_coordinate_list.append(clean_coordinate)
 
     if len(molecular_weight_list) > 0:
         overall_statistics["total_molecular_weight"] = sum(molecular_weight_list)
@@ -1302,13 +1303,18 @@ def build_ca_shape_statistics(coordinate_list: List[List[float]]) -> Dict[str, A
     return out
 
 
-def _is_valid_coordinate(value: Any) -> bool:
+def _normalize_coordinate(value: Any) -> List[float] | None:
     if not isinstance(value, (list, tuple)) or len(value) < 3:
-        return False
+        return None
+    out: List[float] = []
     for item in value[:3]:
-        if not isinstance(item, (int, float)) or isinstance(item, bool):
-            return False
-    return True
+        if isinstance(item, bool):
+            return None
+        try:
+            out.append(float(item))
+        except (TypeError, ValueError):
+            return None
+    return out
 
 
 def _coordinate_centroid(coordinate_list: List[List[float]]) -> List[float]:
